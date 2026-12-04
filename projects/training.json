@@ -25,7 +25,7 @@
   ],
   "plastic": {
     "intro": "Each part started from a given A-surface. I built the B-surface (engineering surface) and C-surface (closing surface), using master sections on some parts and range-based parametric models on others. I joined A, B and C into a closed body, converted it to a solid part body, ran draft analysis, set the main tooling direction, and added the features that finish the product.",
-    "draft": "Draft: over 3° on the body, 0.5° on ribs and locators",
+    "draft": "Draft: over 3° on the body, more or equal to 0.5° for features",
     "legend": [
       {
         "c": "#27d36b",
