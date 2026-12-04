@@ -36,8 +36,8 @@
         "t": "Cavity side"
       },
       {
-        "c": "#ffffff",
-        "t": "Where they meet: parting line"
+        "c": "linear-gradient(90deg, #27d36b 50%, #2f4bff 50%)",
+        "t": "Where green and blue meet: parting line"
       },
       {
         "c": "#ffe45c",
