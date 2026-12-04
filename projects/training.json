@@ -1,0 +1,188 @@
+{
+  "process": [
+    "A-surface (given)",
+    "B-surface (engineering)",
+    "C-surface (closing)",
+    "Closed body",
+    "Solid part body",
+    "Draft analysis",
+    "Tooling direction",
+    "Ribs, bosses, fits, dog house, clip tower"
+  ],
+  "stats": [
+    {
+      "v": "3",
+      "l": "Plastic parts"
+    },
+    {
+      "v": "6",
+      "l": "Drawings"
+    },
+    {
+      "v": "5",
+      "l": "CATIA V5 workbenches"
+    }
+  ],
+  "plastic": {
+    "intro": "Each part started from a given A-surface. I built the B-surface (engineering surface) and C-surface (closing surface), using master sections on some parts and range-based parametric models on others. I joined A, B and C into a closed body, converted it to a solid part body, ran draft analysis, set the main tooling direction, and added the features that finish the product.",
+    "draft": "Draft: over 3° on the body, 0.5° on ribs and locators",
+    "legend": [
+      {
+        "c": "#27d36b",
+        "t": "Core side (A-surface side)"
+      },
+      {
+        "c": "#2f4bff",
+        "t": "Cavity side"
+      },
+      {
+        "c": "#ffffff",
+        "t": "Where they meet: parting line"
+      },
+      {
+        "c": "#ffe45c",
+        "t": "Dashed yellow line: main tooling direction"
+      }
+    ],
+    "parts": [
+      {
+        "id": "cup-holder",
+        "title": "Cup Holder",
+        "image": "thumbnails/Cup-Holder.jpg",
+        "projectId": 101,
+        "points": [
+          "Parting line and tooling direction set from the draft analysis",
+          "Clip features on the side wall"
+        ],
+        "deck": null
+      },
+      {
+        "id": "bezel-cover",
+        "title": "Bezel Cover",
+        "image": "thumbnails/Bezel-Cover.jpg",
+        "projectId": 102,
+        "points": [
+          "Ribs along the inner opening",
+          "Core and cavity colours are swapped in this model"
+        ],
+        "deck": null
+      },
+      {
+        "id": "seat-belt-cover",
+        "title": "Seat Belt Cover (Front LH)",
+        "image": "thumbnails/Seat-Belt-Cover.jpg",
+        "projectId": 103,
+        "points": [
+          "Clip towers and screw holes on the inside",
+          "Parting line follows the outer edge"
+        ],
+        "deck": null
+      }
+    ]
+  },
+  "sheet": {
+    "intro": "Sheet metal parts modelled in CATIA V5 and drafted with GD&T. For each part I picked the critical features and set the datums from them. Click a drawing to enlarge it.",
+    "items": [
+      {
+        "id": "sm1",
+        "title": "Sheet Metal 01",
+        "no": "MPSH-1",
+        "image": "training/previews/Sheet-Metal-01.jpg",
+        "pdf": "drawings/Sheet-Metal-01.pdf",
+        "specs": [
+          "2 mm mild steel",
+          "Powder coated",
+          "A2"
+        ],
+        "points": [
+          "Bent and unfolded views with 90° bend callouts",
+          "GD&T (position, parallelism, form) to datums A, B and C"
+        ]
+      },
+      {
+        "id": "sm2",
+        "title": "Sheet Metal 02",
+        "no": "MPSH-02",
+        "image": "training/previews/Sheet-Metal-02.jpg",
+        "pdf": "drawings/Sheet-Metal-02.pdf",
+        "specs": [
+          "1 mm mild steel",
+          "Mirror finish",
+          "0.07 kg",
+          "A2"
+        ],
+        "points": [
+          "120° and 90° bends with slot and four mounting holes",
+          "GD&T to datums A, B and C"
+        ]
+      },
+      {
+        "id": "sm3",
+        "title": "Sheet Metal 03",
+        "no": "MPSH-03",
+        "image": "training/previews/Sheet-Metal-03.jpg",
+        "pdf": "drawings/Sheet-Metal-03.pdf",
+        "specs": [
+          "2 mm mild steel",
+          "Brushed finish",
+          "0.187 kg",
+          "A2"
+        ],
+        "points": [
+          "Round clamp form with four holes and two slots",
+          "GD&T to datums A, B and C"
+        ]
+      },
+      {
+        "id": "sm4",
+        "title": "Sheet Metal 04",
+        "no": "MPSH-04",
+        "image": "training/previews/Sheet-Metal-04.jpg",
+        "pdf": "drawings/Sheet-Metal-04.pdf",
+        "specs": [
+          "1.5 mm mild steel",
+          "Powder coated",
+          "0.061 kg",
+          "A3"
+        ],
+        "points": [
+          "135° and 90° bends with three relief notches",
+          "GD&T to datums A and B"
+        ]
+      },
+      {
+        "id": "ha",
+        "title": "Hinge Assembly",
+        "no": "MPHA-01",
+        "image": "training/previews/Hinge-Assembly.jpg",
+        "pdf": "drawings/Hinge-Assembly.pdf",
+        "specs": [
+          "2 hinge leaves + 1 rod",
+          "0.14 kg",
+          "A3"
+        ],
+        "points": [
+          "Isometric and exploded views with balloons",
+          "Parts list on the drawing"
+        ]
+      },
+      {
+        "id": "hp",
+        "title": "Hinge and Rod",
+        "no": "MPH-01",
+        "image": "training/previews/Hinge-Part.jpg",
+        "pdf": "drawings/Hinge-Part.pdf",
+        "specs": [
+          "Brass",
+          "Brushed finish",
+          "0.06 kg",
+          "A3"
+        ],
+        "points": [
+          "Unfolded view of the hinge leaf and a detailed rod",
+          "GD&T to datums A and B"
+        ]
+      }
+    ]
+  }
+}

@@ -6,6 +6,7 @@
 
 import * as THREE from "three";
 import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 export class PortfolioViewer {
@@ -24,6 +25,7 @@ export class PortfolioViewer {
         this.controls = null;
 
         this.loader = new FBXLoader();
+        this.gltfLoader = new GLTFLoader();
 
         this.model = null;
 
@@ -282,6 +284,14 @@ export class PortfolioViewer {
         LOAD MODEL
     ========================================== */
 
+    clearModel(){
+        if(this.model){
+            this.scene.remove(this.model);
+            this.disposeModel(this.model);
+            this.model=null;
+        }
+    }
+
     async load(path){
 
         return new Promise((resolve,reject)=>{
@@ -296,12 +306,12 @@ export class PortfolioViewer {
 
             }
 
-            this.loader.load(
-
+            const isGLB = /\.(glb|gltf)$/i.test(path);
+            const activeLoader = isGLB ? this.gltfLoader : this.loader;
+            activeLoader.load(
                 path,
-
-                (fbx)=>{
-
+                (loaded)=>{
+                    const fbx = isGLB ? loaded.scene : loaded;
                     this.model=fbx;
 
                     this.prepareModel();
