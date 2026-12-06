@@ -17,6 +17,10 @@ export class ProjectLoader {
 
     }
 
+    get gridProjects() {
+        return this.projects.filter(p => p.inGrid !== false);
+    }
+
     /* ==========================================
         LOAD PROJECTS
     ========================================== */
@@ -52,7 +56,7 @@ export class ProjectLoader {
 
         this.projectGrid.innerHTML = "";
 
-        this.projects.forEach(project => {
+        this.gridProjects.forEach(project => {
 
             const card =
                 this.createCard(project);
@@ -165,7 +169,7 @@ export class ProjectLoader {
 
         if (project.model) {
             try {
-                await this.viewer.load(`models/${project.model}`);
+await this.viewer.load(`models/${project.model}`, { rotation: project.rotation, color: project.color });
             }
             catch (error) {
                 console.error("Unable to load model.", error);
@@ -247,7 +251,7 @@ This project currently has no drawing attached.
 
         const filtered =
 
-            this.projects.filter(project =>
+            this.gridProjects.filter(project =>
 
                 project.title
                     .toLowerCase()
@@ -285,7 +289,7 @@ This project currently has no drawing attached.
 
         const filtered =
 
-            this.projects.filter(project =>
+            this.gridProjects.filter(project =>
 
                 project.category === category
 
