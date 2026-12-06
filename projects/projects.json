@@ -1,5 +1,17 @@
 [
   {
+    "id": 105,
+    "title": "Hair Dryer",
+    "category": "Plastic Product Design",
+    "software": "CATIA V5",
+    "material": "ABS plastic",
+    "manufacturing": "Injection moulding",
+    "description": "Plastic hair dryer assembly with LH and RH ABS shells, nozzle, motor, fan, switch, thermostat and screws (16 pieces). The 2 mm shells use profile locators and a 0.5 mm adhesive joint.",
+    "model": "hair-dryer.fbx",
+    "drawing": "Hair-Dryer-Assembly.pdf",
+    "thumbnail": "thumbnails/Hair-Dryer.jpg"
+  },
+  {
     "id": 101,
     "title": "Cup Holder",
     "category": "Plastic Product Design",
@@ -7,9 +19,15 @@
     "material": "Plastic",
     "manufacturing": "Injection moulding",
     "description": "Plastic part designed in CATIA V5. The A-surface was given; I built the B-surface and C-surface, ran draft analysis, and set the parting line and main tooling direction. Green is the core side, blue is the cavity side.",
-    "model": "cup-holder.glb",
+    "model": "cup-holder.fbx",
     "drawing": "",
-    "thumbnail": "thumbnails/Cup-Holder.jpg"
+    "thumbnail": "thumbnails/Cup-Holder.jpg",
+    "color": "#7f8ea3",
+    "rotation": [
+      -90,
+      0,
+      0
+    ]
   },
   {
     "id": 102,
@@ -19,9 +37,10 @@
     "material": "Plastic",
     "manufacturing": "Injection moulding",
     "description": "Plastic part designed in CATIA V5. The A-surface was given; I built the B-surface and C-surface, ran draft analysis, and set the parting line and main tooling direction. Green is the core side, blue is the cavity side.",
-    "model": "bezel-cover.glb",
+    "model": "bezel-cover.fbx",
     "drawing": "",
-    "thumbnail": "thumbnails/Bezel-Cover.jpg"
+    "thumbnail": "thumbnails/Bezel-Cover.jpg",
+    "color": "#7f8ea3"
   },
   {
     "id": 103,
@@ -31,9 +50,27 @@
     "material": "Plastic",
     "manufacturing": "Injection moulding",
     "description": "Plastic part designed in CATIA V5. The A-surface was given; I built the B-surface and C-surface, ran draft analysis, and set the parting line and main tooling direction. Green is the core side, blue is the cavity side.",
-    "model": "seat-belt-cover.glb",
+    "model": "seat-belt-cover.fbx",
     "drawing": "",
-    "thumbnail": "thumbnails/Seat-Belt-Cover.jpg"
+    "thumbnail": "thumbnails/Seat-Belt-Cover.jpg",
+    "color": "#7f8ea3"
+  },
+  {
+    "id": 301,
+    "title": "Screw Jack Assembly",
+    "category": "Assembly Design",
+    "software": "CATIA V5",
+    "material": "Mild steel sheet, powder coated; rubber bushes",
+    "manufacturing": "Sheet metal assembly",
+    "description": "Screw jack with 10 different parts (21 pieces): base and top plates, lifting and supporting arms, bushes, pins, drive screw and snap rings. Designed for lifting a passenger car or SUV, not load tested yet. A1 assembly drawing with exploded view and parts list, plus four sheet metal part drawings.",
+    "model": "screw-jack.fbx",
+    "drawing": "Screw-Jack-Assembly.pdf",
+    "thumbnail": "thumbnails/Screw-Jack.jpg",
+    "rotation": [
+      90,
+      0,
+      0
+    ]
   },
   {
     "id": 11,
@@ -96,6 +133,18 @@
     "thumbnail": "thumbnails/Wheel Support Assembly Merged.png"
   },
   {
+    "id": 205,
+    "title": "Hinge Assembly",
+    "category": "Assembly Design",
+    "software": "CATIA V5",
+    "material": "Brass",
+    "manufacturing": "Sheet metal, brushed finish",
+    "description": "Hinge assembly with two hinge leaves and a rod. Exploded view with parts list, and a detailed hinge drawing with GD&T.",
+    "model": "hinge-assembly.fbx",
+    "drawing": "Hinge-Assembly.pdf",
+    "thumbnail": "thumbnails/Hinge-Assembly.jpg"
+  },
+  {
     "id": 104,
     "title": "DA 50 RG Aircraft",
     "category": "Aerospace",
@@ -103,9 +152,8 @@
     "material": "Surface model",
     "manufacturing": "Aerospace surfacing",
     "description": "Aircraft skin built as surfaces, focusing on complex curvature and geometric continuity.",
-    "model": "",
+    "model": "da50-rg.fbx",
     "drawing": "",
-    "image": "thumbnails/DA50-RG-Aircraft.jpg",
     "thumbnail": "thumbnails/DA50-RG-Aircraft.jpg"
   },
   {
@@ -215,5 +263,61 @@
     "model": "Trunnino Try With Trunnion.fbx",
     "drawing": "",
     "thumbnail": "thumbnails/Trunnion Assembly.png"
+  },
+  {
+    "id": 201,
+    "title": "Sheet Metal 01",
+    "category": "Sheet Metal Design",
+    "software": "CATIA V5",
+    "material": "Mild steel, 2 mm",
+    "manufacturing": "Sheet metal, powder coated",
+    "description": "Sheet metal part modelled in CATIA V5 and drafted with GD&T (drawing MPSH-1).",
+    "model": "sheet-metal-01.fbx",
+    "drawing": "Sheet-Metal-01.pdf",
+    "thumbnail": "thumbnails/Sheet-Metal-01.jpg",
+    "inGrid": false,
+    "color": "#9aa8ba"
+  },
+  {
+    "id": 202,
+    "title": "Sheet Metal 02",
+    "category": "Sheet Metal Design",
+    "software": "CATIA V5",
+    "material": "Mild steel, 1 mm",
+    "manufacturing": "Sheet metal, mirror finish",
+    "description": "Sheet metal part modelled in CATIA V5 and drafted with GD&T (drawing MPSH-02).",
+    "model": "sheet-metal-02.fbx",
+    "drawing": "Sheet-Metal-02.pdf",
+    "thumbnail": "thumbnails/Sheet-Metal-02.jpg",
+    "inGrid": false,
+    "color": "#9aa8ba"
+  },
+  {
+    "id": 203,
+    "title": "Sheet Metal 03",
+    "category": "Sheet Metal Design",
+    "software": "CATIA V5",
+    "material": "Mild steel, 2 mm",
+    "manufacturing": "Sheet metal, brushed finish",
+    "description": "Sheet metal part modelled in CATIA V5 and drafted with GD&T (drawing MPSH-03).",
+    "model": "sheet-metal-03.fbx",
+    "drawing": "Sheet-Metal-03.pdf",
+    "thumbnail": "thumbnails/Sheet-Metal-03.jpg",
+    "inGrid": false,
+    "color": "#9aa8ba"
+  },
+  {
+    "id": 204,
+    "title": "Sheet Metal 04",
+    "category": "Sheet Metal Design",
+    "software": "CATIA V5",
+    "material": "Mild steel, 1.5 mm",
+    "manufacturing": "Sheet metal, powder coated",
+    "description": "Sheet metal part modelled in CATIA V5 and drafted with GD&T (drawing MPSH-04).",
+    "model": "sheet-metal-04.fbx",
+    "drawing": "Sheet-Metal-04.pdf",
+    "thumbnail": "thumbnails/Sheet-Metal-04.jpg",
+    "inGrid": false,
+    "color": "#9aa8ba"
   }
 ]
