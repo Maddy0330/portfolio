@@ -65,3 +65,38 @@
   .tr-lb-bar small{ display:none; }
   .tr-lightbox.zoomed .tr-lb-scroll img{ width:320%; }
 }
+
+/* ---------- v2: featured cards, parts list, drawing buttons ---------- */
+.tr-sub{ font-family:"Space Grotesk",sans-serif; text-align:center; font-size:1.15rem; margin:46px 0 14px; color:var(--primary); }
+.tr-grid + .tr-sub{ margin-top:46px; }
+.tr-card{ transition:var(--transition); }
+.tr-card:hover{ border-color:rgba(63,169,245,.35); }
+.tr-img{ position:relative; }
+.tr-img.is3d{ cursor:pointer; background:#f1f4f8; }
+.tr-img.is3d img{ object-fit:contain; }
+.tr-3d{ position:absolute; right:12px; bottom:12px; background:rgba(11,15,25,.88); color:#fff; font:600 .78rem "Inter",sans-serif; padding:7px 12px; border-radius:999px; opacity:0; transform:translateY(6px); transition:var(--transition); }
+.tr-img.is3d:hover .tr-3d, .tr-img.is3d:focus-visible .tr-3d{ opacity:1; transform:none; }
+@media (hover:none){ .tr-3d{ opacity:1; transform:none; } }
+
+.tr-card.featured{ grid-column:1/-1; flex-direction:row; border-color:rgba(63,169,245,.28); }
+.tr-card.featured .tr-img{ flex:1.15; aspect-ratio:auto; min-height:360px; }
+.tr-card.featured .tr-img img{ object-fit:cover; object-position:center; }
+.tr-card.featured .tr-body{ flex:1; padding:30px; gap:14px; }
+.tr-card.featured h3{ font-size:1.7rem; }
+.tr-badge{ align-self:flex-start; background:rgba(63,169,245,.14); color:var(--accent); border:1px solid rgba(63,169,245,.35); border-radius:999px; padding:4px 12px; font:600 .72rem "Inter",sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+
+.tr-partswrap p{ color:var(--secondary); font-size:.78rem; text-transform:uppercase; letter-spacing:.1em; margin-bottom:8px; }
+.tr-parts{ display:flex; flex-wrap:wrap; gap:6px; }
+.tr-parts span{ background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:4px 10px; font-size:.8rem; color:var(--primary); }
+.tr-parts b{ color:var(--accent); font-weight:600; margin-left:2px; }
+
+.tr-lb-pdf{ color:var(--accent); font-weight:600; font-size:.85rem; text-decoration:none; border:1px solid var(--border); padding:8px 14px; border-radius:10px; white-space:nowrap; }
+.tr-lb-pdf:hover{ border-color:var(--accent); }
+.tr-legend i{ background-clip:padding-box; }
+
+@media (max-width:900px){
+  .tr-card.featured{ flex-direction:column; }
+  .tr-card.featured .tr-img{ aspect-ratio:16/10; min-height:0; }
+  .tr-card.featured .tr-body{ padding:22px; }
+  .tr-card.featured h3{ font-size:1.35rem; }
+}
