@@ -17,6 +17,10 @@ export class ProjectLoader {
 
     }
 
+    get gridProjects() {
+        return this.projects.filter(p => p.inGrid !== false);
+    }
+
     /* ==========================================
         LOAD PROJECTS
     ========================================== */
@@ -52,7 +56,7 @@ export class ProjectLoader {
 
         this.projectGrid.innerHTML = "";
 
-        this.projects.forEach(project => {
+        this.gridProjects.forEach(project => {
 
             const card =
                 this.createCard(project);
@@ -123,9 +127,9 @@ export class ProjectLoader {
         OPEN PROJECT
     ========================================== */
 
-    async openProject(project) {
-
+    async openProject(project, opts = {}) {
         this.currentProject = project;
+        document.querySelectorAll("#modelViewer .viewer-image").forEach(n => n.remove());
 
         document.getElementById(
 
@@ -163,11 +167,21 @@ export class ProjectLoader {
 
         ).textContent = project.manufacturing;
 
-        await this.viewer.load(
-
-            `models/${project.model}`
-
-        );
+        if (project.model) {
+            try {
+await this.viewer.load(`models/${project.model}`, { rotation: project.rotation, color: project.color });
+            }
+            catch (error) {
+                console.error("Unable to load model.", error);
+            }
+        }
+        else if (project.image) {
+            this.viewer.clearModel();
+            const wrap = document.createElement("div");
+            wrap.className = "viewer-image";
+            wrap.innerHTML = `<img src="${project.image}" alt="${project.title}">`;
+            document.getElementById("modelViewer").appendChild(wrap);
+        }
 
         const pdfViewer = document.getElementById(
 
@@ -199,7 +213,7 @@ export class ProjectLoader {
                     <h2>No Engineering Drawing Available</h2>
       
                     <p>
-                        This project currently contains only the 3D model.
+This project currently has no drawing attached.
                     </p>
         
                 </div>
@@ -208,19 +222,21 @@ export class ProjectLoader {
       
         }
        
-        window.scrollTo({
+        if (opts.scroll !== false) {
+            window.scrollTo({
 
-            top:
+                top:
 
-                document.getElementById(
+                    document.getElementById(
 
-                    "projectViewer"
+                        "projectViewer"
 
-                ).offsetTop - 80,
+                    ).offsetTop - 80,
 
-            behavior: "smooth"
+                behavior: "smooth"
 
-        });
+            });
+        }
 
     }
 
@@ -235,7 +251,7 @@ export class ProjectLoader {
 
         const filtered =
 
-            this.projects.filter(project =>
+            this.gridProjects.filter(project =>
 
                 project.title
                     .toLowerCase()
@@ -273,7 +289,7 @@ export class ProjectLoader {
 
         const filtered =
 
-            this.projects.filter(project =>
+            this.gridProjects.filter(project =>
 
                 project.category === category
 

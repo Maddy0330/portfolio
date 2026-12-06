@@ -1,0 +1,387 @@
+{
+  "stats": [
+    {
+      "v": "4",
+      "l": "Plastic products"
+    },
+    {
+      "v": "14",
+      "l": "Drawing sheets"
+    },
+    {
+      "v": "5",
+      "l": "CATIA V5 workbenches"
+    }
+  ],
+  "process": [
+    "A-surface (given)",
+    "B-surface (engineering)",
+    "C-surface (closing)",
+    "Closed body",
+    "Solid part body",
+    "Draft analysis",
+    "Tooling direction",
+    "Ribs, bosses, fits, dog house, clip tower"
+  ],
+  "plastic": {
+    "intro": "Each part started from a given A-surface. I built the B-surface (engineering surface) and C-surface (closing surface), using master sections on some parts and range-based parametric models on others. I joined A, B and C into a closed body, converted it to a solid part body, ran draft analysis, set the main tooling direction, and added the features that finish the product.",
+    "draft": "Draft: over 3° on the body, 0.5° for features",
+    "featured": [
+      {
+        "id": "hair-dryer",
+        "badge": "Featured assembly",
+        "title": "Hair Dryer",
+        "no": "16 pieces",
+        "image": "thumbnails/Hair-Dryer.jpg",
+        "imageAction": "3d",
+        "projectId": 105,
+        "specs": [
+          "ABS plastic",
+          "2 mm shells",
+          "0.625 kg",
+          "A2 drawings"
+        ],
+        "points": [
+          "Two mirrored ABS shells (LH and RH) joined with profile locators, a pocket on one shell and a pad on the other, and a 0.5 mm adhesive joint",
+          "Chamfered screw holes, with GD&T to datums A and B on both shells",
+          "Assembly drawing with exploded view, balloons and a parts list"
+        ],
+        "parts": [
+          [
+            "Hair Dryer LH",
+            1
+          ],
+          [
+            "Hair Dryer RH",
+            1
+          ],
+          [
+            "Motor",
+            1
+          ],
+          [
+            "Fan",
+            1
+          ],
+          [
+            "Switch",
+            1
+          ],
+          [
+            "Thermostat",
+            1
+          ],
+          [
+            "Nozzle",
+            1
+          ],
+          [
+            "Screw",
+            9
+          ]
+        ],
+        "drawings": [
+          {
+            "label": "Assembly",
+            "image": "training/previews/Hair-Dryer-Assembly.jpg",
+            "pdf": "drawings/Hair-Dryer-Assembly.pdf"
+          },
+          {
+            "label": "LH shell",
+            "image": "training/previews/Hair-Dryer-LH.jpg",
+            "pdf": "drawings/Hair-Dryer-Part-Drawings.pdf"
+          },
+          {
+            "label": "RH shell",
+            "image": "training/previews/Hair-Dryer-RH.jpg",
+            "pdf": "drawings/Hair-Dryer-Part-Drawings.pdf"
+          }
+        ]
+      }
+    ],
+    "legendTitle": "Draft analysis: parting line and tooling direction",
+    "legend": [
+      {
+        "c": "#27d36b",
+        "t": "Core side (A-surface side)"
+      },
+      {
+        "c": "#2f4bff",
+        "t": "Cavity side"
+      },
+      {
+        "c": "linear-gradient(90deg, #27d36b 50%, #2f4bff 50%)",
+        "t": "Where green and blue meet: parting line"
+      },
+      {
+        "c": "#ffe45c",
+        "t": "Dashed yellow line: main tooling direction"
+      }
+    ],
+    "parts": [
+      {
+        "id": "cup-holder",
+        "title": "Cup Holder",
+        "image": "thumbnails/Cup-Holder.jpg",
+        "projectId": 101,
+        "points": [
+          "Parting line and tooling direction set from the draft analysis",
+          "Clip features on the side wall"
+        ],
+        "deck": null
+      },
+      {
+        "id": "bezel-cover",
+        "title": "Bezel Cover",
+        "image": "thumbnails/Bezel-Cover.jpg",
+        "projectId": 102,
+        "points": [
+          "Ribs along the inner opening",
+          "Core and cavity colours are swapped in this model"
+        ],
+        "deck": null
+      },
+      {
+        "id": "seat-belt-cover",
+        "title": "Seat Belt Cover (Front LH)",
+        "image": "thumbnails/Seat-Belt-Cover.jpg",
+        "projectId": 103,
+        "points": [
+          "Clip towers and screw holes on the inside",
+          "Parting line follows the outer edge"
+        ],
+        "deck": null
+      }
+    ]
+  },
+  "sheet": {
+    "intro": "Sheet metal parts and assemblies modelled in CATIA V5 and drafted with GD&T. For each part I picked the critical features and set the datums from them. Click a picture to open the 3D model, or use the drawing buttons.",
+    "featured": [
+      {
+        "id": "screw-jack",
+        "badge": "Featured assembly",
+        "title": "Screw Jack Assembly",
+        "no": "MP-001",
+        "image": "thumbnails/Screw-Jack.jpg",
+        "imageAction": "3d",
+        "projectId": 301,
+        "specs": [
+          "10 parts, 21 pieces",
+          "1.85 kg",
+          "A1 assembly drawing",
+          "Mild steel sheet, powder coated",
+          "3 mm arms, 5 mm top plate",
+          "Rubber bushes"
+        ],
+        "points": [
+          "Scissor-type jack worked by a drive screw, modelled part by part and assembled in CATIA V5",
+          "Designed for lifting a passenger car or SUV. Not load tested yet",
+          "Sheet metal parts, pins and drive screw in mild steel, with rubber stationary bushes",
+          "Assembly drawing with isometric and exploded views, balloons and a parts list",
+          "Four sheet metal parts drafted with unfolded views and GD&T to datums A, B, C and D"
+        ],
+        "parts": [
+          [
+            "Base Plate",
+            1
+          ],
+          [
+            "Top Plate",
+            1
+          ],
+          [
+            "Lifting Arm",
+            2
+          ],
+          [
+            "Supporting Arm",
+            2
+          ],
+          [
+            "Stationary Bush",
+            2
+          ],
+          [
+            "Bottom Pin",
+            2
+          ],
+          [
+            "Top Pin",
+            2
+          ],
+          [
+            "Side Pin",
+            4
+          ],
+          [
+            "Drive Screw",
+            1
+          ],
+          [
+            "Snap Ring",
+            4
+          ]
+        ],
+        "drawings": [
+          {
+            "label": "Assembly (A1)",
+            "image": "training/previews/Screw-Jack-Assembly.jpg",
+            "pdf": "drawings/Screw-Jack-Assembly.pdf"
+          },
+          {
+            "label": "Base Plate",
+            "image": "training/previews/Screw-Jack-Base-Plate.jpg",
+            "pdf": "drawings/Screw-Jack-Part-Drawings.pdf"
+          },
+          {
+            "label": "Upper Arm",
+            "image": "training/previews/Screw-Jack-Upper-Arm.jpg",
+            "pdf": "drawings/Screw-Jack-Part-Drawings.pdf"
+          },
+          {
+            "label": "Lifting Arm",
+            "image": "training/previews/Screw-Jack-Lifting-Arm.jpg",
+            "pdf": "drawings/Screw-Jack-Part-Drawings.pdf"
+          },
+          {
+            "label": "Top Plate",
+            "image": "training/previews/Screw-Jack-Top-Plate.jpg",
+            "pdf": "drawings/Screw-Jack-Part-Drawings.pdf"
+          }
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "sm1",
+        "title": "Sheet Metal 01",
+        "no": "MPSH-1",
+        "image": "thumbnails/Sheet-Metal-01.jpg",
+        "imageAction": "3d",
+        "projectId": 201,
+        "specs": [
+          "2 mm mild steel",
+          "Powder coated",
+          "A2"
+        ],
+        "points": [
+          "Bent and unfolded views with 90° bend callouts",
+          "GD&T (position, parallelism, form) to datums A, B and C"
+        ],
+        "drawings": [
+          {
+            "label": "Drawing",
+            "image": "training/previews/Sheet-Metal-01.jpg",
+            "pdf": "drawings/Sheet-Metal-01.pdf"
+          }
+        ]
+      },
+      {
+        "id": "sm2",
+        "title": "Sheet Metal 02",
+        "no": "MPSH-02",
+        "image": "thumbnails/Sheet-Metal-02.jpg",
+        "imageAction": "3d",
+        "projectId": 202,
+        "specs": [
+          "1 mm mild steel",
+          "Mirror finish",
+          "0.07 kg",
+          "A2"
+        ],
+        "points": [
+          "120° and 90° bends with a slot and four mounting holes",
+          "GD&T to datums A, B and C"
+        ],
+        "drawings": [
+          {
+            "label": "Drawing",
+            "image": "training/previews/Sheet-Metal-02.jpg",
+            "pdf": "drawings/Sheet-Metal-02.pdf"
+          }
+        ]
+      },
+      {
+        "id": "sm3",
+        "title": "Sheet Metal 03",
+        "no": "MPSH-03",
+        "image": "thumbnails/Sheet-Metal-03.jpg",
+        "imageAction": "3d",
+        "projectId": 203,
+        "specs": [
+          "2 mm mild steel",
+          "Brushed finish",
+          "0.187 kg",
+          "A2"
+        ],
+        "points": [
+          "Round clamp form with four holes and two slots",
+          "GD&T to datums A, B and C"
+        ],
+        "drawings": [
+          {
+            "label": "Drawing",
+            "image": "training/previews/Sheet-Metal-03.jpg",
+            "pdf": "drawings/Sheet-Metal-03.pdf"
+          }
+        ]
+      },
+      {
+        "id": "sm4",
+        "title": "Sheet Metal 04",
+        "no": "MPSH-04",
+        "image": "thumbnails/Sheet-Metal-04.jpg",
+        "imageAction": "3d",
+        "projectId": 204,
+        "specs": [
+          "1.5 mm mild steel",
+          "Powder coated",
+          "0.061 kg",
+          "A3"
+        ],
+        "points": [
+          "135° and 90° bends with three relief notches",
+          "GD&T to datums A and B"
+        ],
+        "drawings": [
+          {
+            "label": "Drawing",
+            "image": "training/previews/Sheet-Metal-04.jpg",
+            "pdf": "drawings/Sheet-Metal-04.pdf"
+          }
+        ]
+      },
+      {
+        "id": "hinge",
+        "title": "Hinge Assembly",
+        "no": "MPHA-01 / MPH-01",
+        "image": "thumbnails/Hinge-Assembly.jpg",
+        "imageAction": "3d",
+        "projectId": 205,
+        "specs": [
+          "Brass",
+          "Brushed finish",
+          "2 leaves + 1 rod",
+          "0.14 kg",
+          "A3"
+        ],
+        "points": [
+          "Exploded view with balloons and a parts list",
+          "Hinge leaf unfolded and the rod detailed, with GD&T to datums A and B"
+        ],
+        "drawings": [
+          {
+            "label": "Assembly",
+            "image": "training/previews/Hinge-Assembly.jpg",
+            "pdf": "drawings/Hinge-Assembly.pdf"
+          },
+          {
+            "label": "Hinge and rod",
+            "image": "training/previews/Hinge-Part.jpg",
+            "pdf": "drawings/Hinge-Part.pdf"
+          }
+        ]
+      }
+    ]
+  }
+}

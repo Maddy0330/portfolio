@@ -6,6 +6,7 @@
 
 import * as THREE from "three";
 import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 export class PortfolioViewer {
@@ -24,6 +25,7 @@ export class PortfolioViewer {
         this.controls = null;
 
         this.loader = new FBXLoader();
+        this.gltfLoader = new GLTFLoader();
 
         this.model = null;
 
@@ -152,22 +154,18 @@ export class PortfolioViewer {
     createLights(){
 
         const ambient =
-            new THREE.AmbientLight(
+new THREE.AmbientLight(
                 0xffffff,
-                1.3
+                0.75
             );
 
         this.scene.add(ambient);
 
         const hemi =
-            new THREE.HemisphereLight(
-
+new THREE.HemisphereLight(
                 0xffffff,
-
                 0xdddddd,
-
-                1.1
-
+                0.75
             );
 
         hemi.position.set(
@@ -183,13 +181,11 @@ export class PortfolioViewer {
         this.scene.add(hemi);
 
         const sun =
-            new THREE.DirectionalLight(
-
+new THREE.DirectionalLight(
                 0xffffff,
-
-                2.5
-
+                1.7
             );
+        this.sun = sun;
 
         sun.position.set(
 
@@ -282,7 +278,15 @@ export class PortfolioViewer {
         LOAD MODEL
     ========================================== */
 
-    async load(path){
+    clearModel(){
+        if(this.model){
+            this.scene.remove(this.model);
+            this.disposeModel(this.model);
+            this.model=null;
+        }
+    }
+
+async load(path, opts = {}){
 
         return new Promise((resolve,reject)=>{
 
@@ -296,13 +300,14 @@ export class PortfolioViewer {
 
             }
 
-            this.loader.load(
-
+            const isGLB = /\.(glb|gltf)$/i.test(path);
+            const activeLoader = isGLB ? this.gltfLoader : this.loader;
+            activeLoader.load(
                 path,
-
-                (fbx)=>{
-
-                    this.model=fbx;
+                (loaded)=>{
+                    const fbx = isGLB ? loaded.scene : loaded;
+this.model=fbx;
+                    this.applyOptions(fbx, opts);
 
                     this.prepareModel();
 
@@ -330,6 +335,22 @@ export class PortfolioViewer {
     /* ==========================================
         PREPARE MODEL
     ========================================== */
+
+applyOptions(root, opts = {}) {
+        if (Array.isArray(opts.rotation)) {
+            const k = Math.PI / 180;
+            root.rotation.set(opts.rotation[0] * k, opts.rotation[1] * k, opts.rotation[2] * k);
+        }
+        if (opts.color) {
+            const tint = new THREE.Color(opts.color);
+            root.traverse((child) => {
+                if (child.isMesh && child.material) {
+                    const mats = Array.isArray(child.material) ? child.material : [child.material];
+                    mats.forEach((m) => { if (m.color) m.color.copy(tint); });
+                }
+            });
+        }
+    }
 
     prepareModel() {
 
@@ -376,8 +397,22 @@ export class PortfolioViewer {
             size.z
         );
 
+const gridScale = (maxDimension * 3) / 40;
+        this.grid.scale.setScalar(gridScale);
+        this.grid.position.y = -size.y / 2 - maxDimension * 0.002;
+        if (this.sun) {
+            const d = maxDimension;
+            this.sun.position.set(d * 1.2, d * 1.6, d * 1.2);
+            this.sun.shadow.camera.left = -d * 1.5;
+            this.sun.shadow.camera.right = d * 1.5;
+            this.sun.shadow.camera.top = d * 1.5;
+            this.sun.shadow.camera.bottom = -d * 1.5;
+            this.sun.shadow.camera.near = d * 0.1;
+            this.sun.shadow.camera.far = d * 6;
+            this.sun.shadow.camera.updateProjectionMatrix();
+        }
         const distance =
-            maxDimension * 2.2;
+            maxDimension * 1.35;
 
         this.camera.near = distance / 100;
 
