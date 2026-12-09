@@ -125,11 +125,11 @@
     }
 
     .hero{
-
+        
         min-height:90vh;
-
+        padding:130px 0 60px;
+        
     }
-
     .hero h1{
 
         font-size:2.9rem;
@@ -360,4 +360,14 @@
 
     }
 
+}
+
+@media (max-width:340px){
+    
+    .hero{
+        
+        padding-top:165px;
+        
+    }
+    
 }
